@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision Intelligence | مساعد القرارات الطلابية</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">DI</div><div><strong>Decision Intelligence</strong><small>Student Edition</small></div></div>
+      <button class="nav active" id="newNav">＋ قرار جديد</button>
+      <button class="nav" id="historyNav">◷ سجل القرارات</button>
+      <div class="side-note"><span class="dot"></span><span id="connectionText">جارٍ فحص الاتصال...</span></div>
+      <div class="side-bottom">نسخة محلية تعمل على جهازك<br/>AI Decision Intelligence Platform</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">STUDENT DECISION SUPPORT</span><h1 id="pageTitle">خلّي قرارك أوضح</h1><p id="pageSubtitle">حلّل اختياراتك الأكاديمية والمهنية بطريقة منظمة.</p></div>
+        <div class="status-pill"><span class="dot"></span> Local AI</div>
+      </header>
+
+      <section id="newView">
+        <div class="intro-card">
+          <div><span class="tag">AI-POWERED ANALYSIS</span><h2>من الحيرة إلى قرار مدروس</h2><p>اكتب القرار، أضف البدائل، وحدد أهدافك وقيودك. المنصة هتساعدك تقارن وتكتشف المعلومات الناقصة.</p></div>
+          <div class="intro-icon">✦</div>
+        </div>
+
+        <div class="layout-grid">
+          <div class="panel form-panel">
+            <div class="section-heading"><div><span class="step">01</span><h3>تفاصيل القرار</h3></div><span class="muted">المعلومات الأساسية</span></div>
+            <form id="decisionForm">
+              <label>عنوان القرار</label>
+              <input id="title" required minlength="3" placeholder="مثال: أبدأ Python ولا Java؟" />
+              <label>إيه القرار اللي محتاج مساعدة فيه؟</label>
+              <textarea id="question" required minlength="10" rows="3" placeholder="اشرح الموقف والسؤال اللي بتحاول تجاوب عليه..."></textarea>
+              <label>أهدافك <small>اختياري</small></label>
+              <textarea id="goals" rows="2" placeholder="مثال: أجهز نفسي لتدريب AI خلال 6 شهور..."></textarea>
+              <label>القيود والظروف <small>اختياري</small></label>
+              <textarea id="constraints" rows="2" placeholder="مثال: وقتي ساعتين يوميًا، والميزانية محدودة..."></textarea>
+
+              <div class="section-heading sub"><div><span class="step">02</span><h3>البدائل</h3></div><span class="muted">بديلين على الأقل</span></div>
+              <div id="alternatives">
+                <div class="alternative-row"><input class="alternative" required placeholder="البديل الأول" /><button type="button" class="remove" aria-label="حذف">×</button></div>
+                <div class="alternative-row"><input class="alternative" required placeholder="البديل الثاني" /><button type="button" class="remove" aria-label="حذف">×</button></div>
+              </div>
+              <button type="button" class="add-btn" id="addAlternative">＋ إضافة بديل</button>
+
+              <label class="criteria-label">معايير المقارنة <small>اختياري، افصل بينها بفواصل</small></label>
+              <input id="criteria" placeholder="التكلفة، الوقت، فرص التعلم، التوافق مع هدفي" />
+              <button class="primary-btn" type="submit" id="createBtn">إنشاء القرار <span>←</span></button>
+            </form>
+          </div>
+
+          <div class="right-column">
+            <div class="panel upload-panel">
+              <div class="section-heading"><div><span class="step">03</span><h3>قاعدة المعرفة</h3></div><span class="muted">RAG</span></div>
+              <p class="muted">ارفع ملفات PDF أو TXT أو MD ليستخدمها النظام كمراجع مساعدة أثناء التحليل.</p>
+              <label class="upload-box" for="knowledgeFile"><span class="upload-icon">⇧</span><strong>اختار ملف للرفع</strong><small>PDF / TXT / MD</small><input type="file" id="knowledgeFile" accept=".pdf,.txt,.md" /></label>
+              <div id="uploadStatus" class="upload-status"></div>
+            </div>
+            <div class="panel info-panel">
+              <h3>إزاي التحليل بيشتغل؟</h3>
+              <div class="info-step"><b>1</b><span><strong>فهم القرار</strong><small>تحديد السؤال والأهداف والقيود.</small></span></div>
+              <div class="info-step"><b>2</b><span><strong>استرجاع المعرفة</strong><small>البحث في الملفات اللي رفعتها.</small></span></div>
+              <div class="info-step"><b>3</b><span><strong>مقارنة البدائل</strong><small>مزايا وعيوب ومخاطر ومعلومات ناقصة.</small></span></div>
+              <div class="info-step"><b>4</b><span><strong>خطة عمل</strong><small>خطوات تساعدك تتحرك للأمام.</small></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="historyView" class="hidden">
+        <div class="panel"><div class="section-heading"><div><span class="step">↻</span><h3>قراراتك السابقة</h3></div><button class="text-btn" id="refreshHistory">تحديث</button></div><div id="historyList"></div></div>
+      </section>
+
+      <section id="resultView" class="hidden">
+        <button class="back-btn" id="backBtn">→ رجوع</button>
+        <div id="resultContent"></div>
+      </section>
+      <footer>AI Decision Intelligence Platform <span>•</span> Your decision, better informed.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

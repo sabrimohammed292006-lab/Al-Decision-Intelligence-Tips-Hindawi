@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+data/decisions.db
+data/vector_store/*
+!data/vector_store/.gitkeep
+data/knowledge/*
+!data/knowledge/.gitkeep
