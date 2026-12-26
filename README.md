@@ -2,21 +2,36 @@
 
 ### AI-Powered Decision Support System
 
-An AI-powered decision support platform designed to help students make smarter academic and career decisions through structured analysis, alternative comparison, risk assessment, and actionable recommendations.
+> 🚀 This repository is my official submission for the [Tips Hindawi](https://www.tipshindawi.com/) Challenge (June–July) 2026.
 
 ---
 
-## 📌 Overview
+## 👤 Participant
 
-**AI Decision Intelligence** is a local AI-powered platform that helps students evaluate different choices and make informed decisions.
-
-Instead of simply generating an answer, the system analyzes a decision, compares available alternatives, evaluates decision criteria, identifies potential risks, highlights missing information, and generates a practical action plan.
-
-The platform also integrates a **Retrieval-Augmented Generation (RAG)** pipeline, allowing users to upload documents and use their content as additional context during analysis.
+| Field | Value |
+|---|---|
+| Full Name | Sabri Mohammed |
+| Project Name | AI Decision Intelligence |
+| GitHub Username | sabrimohammed292006-lab |
+| Challenge Batch | June–July 2026 |
+| Training Program | Large Language Models (LLMs) Program |
+| Organization | [Edrak for Ai](https://edrak4ai.com/en) |
 
 ---
 
-## ✨ Features
+# 📖 Project Overview
+
+**AI Decision Intelligence** is an AI-powered decision support platform designed to help students make smarter academic and career decisions.
+
+Instead of simply generating an answer, the system analyzes decisions, compares available alternatives, evaluates decision criteria, identifies potential risks, highlights missing information, and generates actionable recommendations.
+
+The platform also integrates a **Retrieval-Augmented Generation (RAG)** pipeline, allowing users to upload documents and use their content as additional context during decision analysis.
+
+The application runs locally using Ollama, providing an AI-powered experience without requiring external AI APIs.
+
+---
+
+# ✨ Features
 
 - 🤖 **AI-Powered Decision Analysis:** Analyze decisions and generate structured recommendations.
 - ⚖️ **Alternative Comparison:** Compare multiple options based on relevant criteria.
@@ -31,7 +46,7 @@ The platform also integrates a **Retrieval-Augmented Generation (RAG)** pipeline
 
 ---
 
-## 🛠️ Tech Stack
+# 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -42,14 +57,14 @@ The platform also integrates a **Retrieval-Augmented Generation (RAG)** pipeline
 | Nomic Embed Text | Text embeddings |
 | LangChain | RAG pipeline integration |
 | FAISS | Vector storage and similarity search |
-| SQLite | Database |
+| SQLite | Database and decision history |
 | HTML | Frontend structure |
 | CSS | User interface styling |
 | JavaScript | Frontend interactions |
 
 ---
 
-## 🏗️ System Architecture
+# 🏗️ System Architecture
 
 The application follows a local AI-powered architecture:
 
@@ -63,7 +78,7 @@ The application follows a local AI-powered architecture:
 
 ---
 
-## 🔍 Retrieval-Augmented Generation (RAG)
+# 🔍 Retrieval-Augmented Generation (RAG)
 
 The project integrates RAG to provide additional context from user-uploaded documents.
 
@@ -81,14 +96,16 @@ This approach helps the system use information from uploaded documents instead o
 
 ---
 
-## ⚙️ Installation & Setup
+# ⚙️ Installation
 
-### Prerequisites
+## Prerequisites
+
+Before running the project, make sure you have:
 
 - Python 3.14 or a compatible Python version.
+- Git installed.
 - Ollama installed and running.
-- Git.
-- Required local AI models.
+- Required local AI models downloaded.
 
 ### 1. Clone the Repository
 
